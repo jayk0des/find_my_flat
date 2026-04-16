@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --background: #F3FDFF;
+  --foreground: 24 11% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 24 11% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 24 11% 12%;
+  --primary: 24 95% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: #CA0006;
+  --secondary-foreground: #CA0006;
+  --muted: 30 45% 94%;
+  --muted-foreground: 24 7% 35%;
+  --accent: 176 84% 32%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 74% 47%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 24 36% 87%;
+  --input: 24 36% 87%;
+  --ring: 176 84% 32%;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-arvo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+}
+
+.hero-glow {
+  background: radial-gradient(circle at 15% 25%, rgba(249, 115, 22, 0.22), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(13, 148, 136, 0.15), transparent 42%),
+    linear-gradient(180deg, rgba(255, 250, 242, 1) 0%, rgba(255, 251, 245, 1) 70%);
+}
